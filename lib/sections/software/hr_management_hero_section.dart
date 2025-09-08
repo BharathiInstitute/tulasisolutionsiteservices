@@ -1,0 +1,1 @@
+export '../hr_management_hero_section.dart';

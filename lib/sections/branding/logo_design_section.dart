@@ -1,0 +1,1 @@
+export '../logo_design_section.dart';

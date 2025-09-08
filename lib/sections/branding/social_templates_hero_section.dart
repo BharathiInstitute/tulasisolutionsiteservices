@@ -1,0 +1,1 @@
+export '../social_templates_hero_section.dart';

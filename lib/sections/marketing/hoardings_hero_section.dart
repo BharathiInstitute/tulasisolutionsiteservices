@@ -1,0 +1,1 @@
+export '../hoardings_hero_section.dart';

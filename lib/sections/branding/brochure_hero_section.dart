@@ -1,0 +1,1 @@
+export '../brochure_hero_section.dart';

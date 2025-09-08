@@ -1,0 +1,1 @@
+export '../inventory_system_hero_section.dart';

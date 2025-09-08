@@ -1,0 +1,1 @@
+export '../landing_pages_hero_section.dart';

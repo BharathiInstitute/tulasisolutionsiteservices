@@ -1,0 +1,1 @@
+export '../pamphlet_hero_section.dart';

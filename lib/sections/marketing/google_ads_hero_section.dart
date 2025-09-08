@@ -1,0 +1,1 @@
+export '../google_ads_hero_section.dart';
