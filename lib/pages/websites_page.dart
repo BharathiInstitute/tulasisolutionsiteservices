@@ -89,6 +89,36 @@ class _WebsitesPageState extends State<WebsitesPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
+                          // Websites Hero Header
+                          Container(
+                            margin: const EdgeInsets.only(left: 16, right: 16, bottom: 20),
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(18),
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFF0B63FF), Color(0xFF22D3EE)],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              boxShadow: const [
+                                BoxShadow(color: Color(0x33000000), blurRadius: 24, offset: Offset(0, 12)),
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: const [
+                                Text(
+                                  'Websites & Funnels',
+                                  style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: Colors.white, letterSpacing: 0.5),
+                                ),
+                                SizedBox(height: 10),
+                                Text(
+                                  'High-performance main site, targeted landing pages, and integrated lead capture forms working together.',
+                                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Colors.white70, height: 1.5),
+                                ),
+                              ],
+                            ),
+                          ),
                           // Inline CTA link to Growth page with hand cursor
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -114,11 +144,62 @@ class _WebsitesPageState extends State<WebsitesPage> {
                             ),
                           ),
                           const SizedBox(height: 8),
+                          // Before / After Changes summary for Websites services
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.06),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: const [
+                                Text('Before Changes', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Colors.white)),
+                                SizedBox(height: 8),
+                                Text(
+                                  'Old state: generic template site, slow loading pages, unclear messaging, weak lead capture.',
+                                  style: TextStyle(fontSize: 14, color: Colors.white70),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                            decoration: BoxDecoration(
+                              color: Colors.green.withValues(alpha: 0.10),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.green.withValues(alpha: 0.18)),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: const [
+                                Text('After Changes', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Colors.green)),
+                                SizedBox(height: 8),
+                                Text(
+                                  'New state: fast, conversion-focused website + dedicated landing pages + integrated lead forms.',
+                                  style: TextStyle(fontSize: 14, color: Colors.green),
+                                ),
+                              ],
+                            ),
+                          ),
                           const MainWebsiteHeroSection(),
                           const SizedBox(height: 24),
                           const LandingPagesHeroSection(),
                           const SizedBox(height: 24),
                           const FormsLeadCaptureHeroSection(),
+                          const SizedBox(height: 40),
+                          Center(
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: Text(
+                                'End of Websites Overview',
+                                style: TextStyle(color: Colors.white.withValues(alpha: 0.55), fontSize: 12, letterSpacing: 0.6),
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),

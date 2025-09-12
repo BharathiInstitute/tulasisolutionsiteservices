@@ -18,7 +18,6 @@ class MainApp extends StatelessWidget {
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2563EB)),
         scaffoldBackgroundColor: Colors.white,
-        // Make scrollbars appear naturally (on scroll/hover) without forcing visibility
         scrollbarTheme: const ScrollbarThemeData(
           thickness: WidgetStatePropertyAll(10),
           radius: Radius.circular(8),
@@ -30,39 +29,26 @@ class MainApp extends StatelessWidget {
           bodyMedium: TextStyle(color: Color(0xFF0F172A)),
         ),
       ),
-      scrollBehavior: const MaterialScrollBehavior().copyWith(
-        dragDevices: {
-          PointerDeviceKind.touch,
-          PointerDeviceKind.mouse,
-          PointerDeviceKind.trackpad,
-          PointerDeviceKind.stylus,
-          PointerDeviceKind.unknown,
-        },
-      ),
+  // Use a safe scroll behavior without forcing a custom Scrollbar wrapper to avoid null issues.
+  scrollBehavior: const AppScrollBehavior(),
       home: const HomePage(),
     );
   }
 }
 
-const Map<String, dynamic> menuData = {
-  "menu": [
-    {
-      "label": "Services",
-      "children": [
-        {
-          "label": "Business Setup",
-          "children": [
-            {"label": "Business Category / Track"},
-            {"label": "Business Manager / In-Charge"},
-            {"label": "Business Pitch / USP"},
-            {"label": "Business Onboarding"},
-            {"label": "Business Analysis"},
-            {"label": "Pain Points Identification"},
-            {"label": "Goal Setting"}
-          ]
-        }
-      ]
-    }
-  ]
-};
+/// Global scroll behavior that forces an always-visible styled scrollbar
+class AppScrollBehavior extends MaterialScrollBehavior {
+  const AppScrollBehavior();
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+        PointerDeviceKind.stylus,
+        PointerDeviceKind.unknown,
+      };
+  // Rely on framework default scrollbar building to avoid null controller edge cases.
+}
+
+// menuData moved to sections/home/menu_data.dart
 

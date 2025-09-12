@@ -4,6 +4,7 @@ import '../widgets/responsive_nav_bar.dart';
 import '../sections/automation/whatsapp_automation_hero_section.dart';
 import '../sections/automation/email_automation_hero_section.dart';
 import '../sections/automation/sms_automation_hero_section.dart';
+// Updated to point to automation subfolder implementation
 import '../sections/automation/customer_journey_hero_section.dart';
 import 'branding_page.dart';
 import 'marketing_page.dart';

@@ -7,9 +7,8 @@ import 'websites_page.dart';
 import 'automation_page.dart';
 import 'training_page.dart';
 import 'growth_page.dart';
-import '../sections/software/crm_setup_hero_section.dart';
+// crm_setup_hero_section removed
 import '../sections/software/hr_management_hero_section.dart';
-import '../sections/software/accounts_management_hero_section.dart';
 import '../sections/software/inventory_system_hero_section.dart';
 import '../sections/software/customer_service_tools_hero_section.dart';
 import 'home_page.dart';
@@ -72,15 +71,15 @@ class _SoftwarePageState extends State<SoftwarePage> {
                   style: const TextStyle(color: Colors.white),
                   child: IconTheme(
                     data: const IconThemeData(color: Colors.white70),
-                    child: const Column(
+                      child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        CrmSetupHeroSection(),
-                        SizedBox(height: 24),
+                        // CrmSetupHeroSection removed. See software folder for remaining sections.
+                        SizedBox(height: 6),
                         HrManagementHeroSection(),
                         SizedBox(height: 24),
-                        AccountsManagementHeroSection(),
-                        SizedBox(height: 24),
+                        // AccountsManagementHeroSection removed
+                        SizedBox(height: 12),
                         InventorySystemHeroSection(),
                         SizedBox(height: 24),
                         CustomerServiceToolsHeroSection(),

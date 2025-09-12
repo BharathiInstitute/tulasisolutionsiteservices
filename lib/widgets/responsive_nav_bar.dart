@@ -1,4 +1,13 @@
 import 'package:flutter/material.dart';
+// Fallback navigation imports (used when onItemSelected is not provided)
+import '../pages/home_page.dart';
+import '../pages/branding_page.dart';
+import '../pages/marketing_page.dart';
+import '../pages/websites_page.dart';
+import '../pages/software_page.dart';
+import '../pages/automation_page.dart';
+import '../pages/training_page.dart';
+import '../pages/growth_page.dart';
 
 class ResponsiveNavBar extends StatefulWidget {
   const ResponsiveNavBar({
@@ -90,15 +99,33 @@ class _ResponsiveNavBarState extends State<ResponsiveNavBar>
             ),
             child: Row(
               children: [
-                _Brand(title: widget.title),
+                _Brand(
+                  title: widget.title,
+                  onTap: () {
+                    // Always navigate home when brand clicked
+                    _navigateTo(context, 0, 'Business Setup');
+                  },
+                ),
                 const Spacer(),
                 if (isDesktop)
                   _DesktopMenu(
                     items: widget.items,
                     subItems: widget.subItems,
-                    onTap: (i, label) => widget.onItemSelected?.call(i, label),
-                    onTapSub: (i, parent, sub) =>
-                        widget.onItemSelected?.call(i, '$parent > $sub'),
+                    onTap: (i, label) {
+                      if (widget.onItemSelected != null) {
+                        widget.onItemSelected!(i, label);
+                      } else {
+                        _navigateTo(context, i, label);
+                      }
+                    },
+                    onTapSub: (i, parent, sub) {
+                      final combined = '$parent > $sub';
+                      if (widget.onItemSelected != null) {
+                        widget.onItemSelected!(i, combined);
+                      } else {
+                        _navigateTo(context, i, parent); // navigate based on parent
+                      }
+                    },
                     highlightColor: colorScheme.primary,
                   )
                 else ...[
@@ -132,11 +159,20 @@ class _ResponsiveNavBarState extends State<ResponsiveNavBar>
                     items: widget.items,
                     subItems: widget.subItems,
                     onTap: (i, label) {
-                      widget.onItemSelected?.call(i, label);
+                      if (widget.onItemSelected != null) {
+                        widget.onItemSelected!(i, label);
+                      } else {
+                        _navigateTo(context, i, label);
+                      }
                       _toggleMenu();
                     },
                     onTapSub: (i, parent, sub) {
-                      widget.onItemSelected?.call(i, '$parent > $sub');
+                      final combined = '$parent > $sub';
+                      if (widget.onItemSelected != null) {
+                        widget.onItemSelected!(i, combined);
+                      } else {
+                        _navigateTo(context, i, parent);
+                      }
                       _toggleMenu();
                     },
                   ),
@@ -147,38 +183,82 @@ class _ResponsiveNavBarState extends State<ResponsiveNavBar>
       ),
     );
   }
+
+  // Central fallback navigation when no onItemSelected callback supplied.
+  void _navigateTo(BuildContext context, int index, String label) {
+    Widget page;
+    switch (label) {
+      case 'Business Setup':
+        page = const HomePage();
+        break;
+      case 'Branding':
+        page = const BrandingPage();
+        break;
+      case 'Marketing':
+        page = const MarketingPage();
+        break;
+      case 'Websites':
+        page = const WebsitesPage();
+        break;
+      case 'Software':
+        page = const SoftwarePage();
+        break;
+      case 'Automation':
+        page = const AutomationPage();
+        break;
+      case 'Training':
+        page = const TrainingPage();
+        break;
+      case 'Growth':
+        page = const GrowthPage();
+        break;
+      default:
+        page = const HomePage();
+    }
+    // Use pushReplacement to keep stack shallow.
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => page),
+    );
+  }
 }
 
 class _Brand extends StatelessWidget {
-  const _Brand({required this.title});
-  final String title;
-
+  const _Brand({required this.title, required this.onTap});
+  final String title; final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 28,
-          height: 28,
-          decoration: BoxDecoration(
-            color: const Color(0xFF2563EB),
-            borderRadius: BorderRadius.circular(6),
-          ),
-          alignment: Alignment.center,
-          child: const Icon(Icons.auto_awesome, color: Colors.white, size: 16),
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      mouseCursor: SystemMouseCursors.click,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                color: const Color(0xFF2563EB),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              alignment: Alignment.center,
+              child: const Icon(Icons.auto_awesome, color: Colors.white, size: 16),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.2,
+                color: Color(0xFF0F172A),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: 10),
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.2,
-            color: Color(0xFF0F172A),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -217,6 +297,7 @@ class _DesktopMenu extends StatelessWidget {
         label: label,
         onPressed: () => onTap(i, label),
         highlightColor: highlightColor,
+  emphasize: label == 'Training' || label == 'Growth',
       );
     }
 
@@ -247,6 +328,7 @@ class _DesktopMenu extends StatelessWidget {
         label: label,
         onPressed: () => onTap(i, label),
         highlightColor: highlightColor,
+        emphasize: label == 'Training' || label == 'Growth',
       ),
     );
   }
@@ -257,11 +339,14 @@ class _HoverButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     required this.highlightColor,
+    this.emphasize = false,
   });
 
   final String label;
   final VoidCallback onPressed;
   final Color highlightColor;
+  // When true (for Training & Growth) show a subtle background + scale on hover.
+  final bool emphasize;
 
   @override
   State<_HoverButton> createState() => _HoverButtonState();
@@ -275,44 +360,59 @@ class _HoverButtonState extends State<_HoverButton> {
     final textColor = _hovering
         ? widget.highlightColor
         : const Color(0xFF0F172A);
+    final bgColor = _hovering && widget.emphasize
+        ? widget.highlightColor.withOpacity(0.08)
+        : Colors.transparent;
+    final scale = _hovering && widget.emphasize ? 1.04 : 1.0;
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovering = true),
       onExit: (_) => setState(() => _hovering = false),
-      child: InkWell(
-        mouseCursor: SystemMouseCursors.click,
-        onTap: widget.onPressed,
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeOut,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: textColor,
-                  letterSpacing: 0.2,
-                ),
-                child: Text(widget.label),
+      child: AnimatedScale(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+        scale: scale,
+        child: InkWell(
+          mouseCursor: SystemMouseCursors.click,
+            onTap: widget.onPressed,
+            borderRadius: BorderRadius.circular(10),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOut,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: bgColor,
+                borderRadius: BorderRadius.circular(10),
               ),
-              const SizedBox(height: 6),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOut,
-                height: 2,
-                width: _hovering ? 20 : 0,
-                decoration: BoxDecoration(
-                  color: widget.highlightColor,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedDefaultTextStyle(
+                    duration: const Duration(milliseconds: 180),
+                    curve: Curves.easeOut,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: textColor,
+                      letterSpacing: 0.2,
+                    ),
+                    child: Text(widget.label),
+                  ),
+                  const SizedBox(height: 6),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    height: 2,
+                    width: _hovering ? 24 : 0,
+                    decoration: BoxDecoration(
+                      color: widget.highlightColor,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
         ),
       ),
     );
