@@ -19,11 +19,11 @@ class MainApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2563EB)),
         scaffoldBackgroundColor: Colors.white,
         scrollbarTheme: const ScrollbarThemeData(
-          thickness: WidgetStatePropertyAll(10),
+          thickness: MaterialStatePropertyAll(10),
           radius: Radius.circular(8),
-          thumbColor: WidgetStatePropertyAll(Color(0xFF94A3B8)),
-          trackColor: WidgetStatePropertyAll(Color(0xFFE5E7EB)),
-          trackBorderColor: WidgetStatePropertyAll(Color(0xFFCBD5E1)),
+          thumbColor: MaterialStatePropertyAll(Color(0xFF94A3B8)),
+          trackColor: MaterialStatePropertyAll(Color(0xFFE5E7EB)),
+          trackBorderColor: MaterialStatePropertyAll(Color(0xFFCBD5E1)),
         ),
         textTheme: const TextTheme(
           bodyMedium: TextStyle(color: Color(0xFF0F172A)),
